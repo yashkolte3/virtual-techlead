@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* Theme CSS custom properties — set by ThemeProvider */
+:root {
+  --bg-primary: 222 47% 6%;
+  --bg-secondary: 222 47% 10%;
+  --bg-glass: 222 47% 14%;
+  --text-primary: 210 40% 96%;
+  --text-secondary: 215 20% 65%;
+  --accent: 217 91% 60%;
+  --accent-muted: 217 91% 40%;
+  --border: 215 20% 20%;
+  --danger: 0 84% 60%;
+  --success: 142 71% 45%;
+  --warning: 38 92% 50%;
+  --glass-opacity: 0.6;
+  --blur: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: hsl(var(--bg-primary));
+  color: hsl(var(--text-primary));
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: hsla(var(--bg-glass) / var(--glass-opacity));
+  backdrop-filter: blur(var(--blur));
+  -webkit-backdrop-filter: blur(var(--blur));
+  border: 1px solid hsla(var(--border) / 0.5);
+}
+
+.glass-strong {
+  background: hsla(var(--bg-glass) / 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid hsla(var(--border) / 0.6);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsla(var(--text-secondary) / 0.3);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsla(var(--text-secondary) / 0.5);
+}
+
+/* React Flow overrides */
+.react-flow__node {
+  border-radius: 8px;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+
+.react-flow__controls {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: hsla(var(--bg-glass) / 0.8) !important;
+  border-color: hsla(var(--border) / 0.5) !important;
+  color: hsl(var(--text-primary)) !important;
+  fill: hsl(var(--text-primary)) !important;
+}
